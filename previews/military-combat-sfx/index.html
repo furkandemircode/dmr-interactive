@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Military Combat SFX - Web Preview | DMR Interactive</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <style>
+    :root { --bg:#10151d; --surface:#171f29; --text:#f5f5f4; --muted:#b2bdca; --line:#303b48; --accent:#ff8622; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { display:flex; align-items:center; gap:14px; padding:12px 20px; border-bottom:1px solid var(--line); }
+    header img { width:36px; height:36px; border-radius:6px; }
+    header .brand { font-weight:700; }
+    header .brand span { color:var(--muted); font-weight:500; }
+    header nav { margin-left:auto; display:flex; gap:16px; font-size:14px; }
+    a { color:var(--accent); text-decoration:none; }
+    main { max-width:1320px; margin:0 auto; padding:18px 20px 28px; }
+    h1 { font-size:22px; margin:4px 0 12px; }
+    #frame { position:relative; width:100%; aspect-ratio:16/9; background:#0b0f15; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    #unity-canvas { width:100%; height:100%; display:block; background:#0b0f15; }
+    #start, #loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:20px; }
+    #start button { background:var(--accent); color:#10151d; border:0; border-radius:8px; padding:14px 26px; font-size:16px; font-weight:700; cursor:pointer; }
+    #start p, #loading p { color:var(--muted); margin:0; font-size:14px; max-width:620px; }
+    #loading { display:none; }
+    #bar { width:min(420px, 80%); height:6px; background:var(--surface); border-radius:3px; overflow:hidden; }
+    #bar div { height:100%; width:0; background:var(--accent); }
+    .notes { color:var(--muted); font-size:13px; line-height:1.55; margin-top:14px; }
+    .notes strong { color:var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.webp" alt="">
+    <div class="brand">DMR <span>Interactive</span></div>
+    <nav><a href="../">All previews</a><a href="https://furkandemircode.github.io/dmr-interactive/">Website</a></nav>
+  </header>
+  <main>
+    <h1>Military Combat SFX - Web Preview</h1>
+    <div id="frame">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="start">
+        <button id="start-btn" type="button">Load interactive demo</button>
+        <p>This page runs the package's own demo scene (Unity WebGL build). Sound starts after you click. Use headphones or speakers at a moderate volume.</p>
+      </div>
+      <div id="loading"><div id="bar"><div></div></div><p id="status">Loading...</p></div>
+    </div>
+    <div class="notes">
+      <p><strong>About this preview.</strong> This web build contains a selection of the package's sounds (48 of the 116 clips of the 17 banks in the demo; 50 of the package's 118 sound files), compressed to AAC to keep the download small. The Asset Store package contains every sound as an uncompressed WAV file. Browsers do not support every Unity audio feature (for example Unity's built-in Doppler and AudioMixer effects), so a few demo options can behave differently here than in the Unity Editor or a desktop build. This is a preview of the demo scene, not a game.</p>
+      <p>Web preview 1.0, built with Unity 6 &middot; &copy; DMR Interactive. The demo code, sounds and visuals may not be extracted or reused.</p>
+    </div>
+  </main>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    var started = false;
+    document.querySelector("#start-btn").addEventListener("click", function () {
+      if (started) return; started = true;
+      document.querySelector("#start").style.display = "none";
+      document.querySelector("#loading").style.display = "flex";
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/military-combat-sfx.data.unityweb",
+        frameworkUrl: buildUrl + "/military-combat-sfx.framework.js.unityweb",
+        codeUrl: buildUrl + "/military-combat-sfx.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DMR Interactive",
+        productName: "Military Combat SFX - Web Preview",
+        productVersion: "1.0",
+        webglContextAttributes: { preserveDrawingBuffer: true }
+      };
+      var script = document.createElement("script");
+      script.src = buildUrl + "/military-combat-sfx.loader.js";
+      script.onload = function () {
+        createUnityInstance(canvas, config, function (p) {
+          document.querySelector("#bar div").style.width = Math.round(p * 100) + "%";
+        }).then(function (instance) {
+          window.unityInstance = instance;
+          document.querySelector("#loading").style.display = "none";
+          canvas.focus();
+        }).catch(function (message) {
+          document.querySelector("#status").textContent = "Could not start the demo: " + message;
+        });
+      };
+      document.body.appendChild(script);
+    });
+  </script>
+</body>
+</html>

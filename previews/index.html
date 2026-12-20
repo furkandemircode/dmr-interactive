@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive audio previews | DMR Interactive</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/webp" href="logo.webp">
+  <style>
+    :root { --bg:#10151d; --surface:#171f29; --text:#f5f5f4; --muted:#b2bdca; --line:#303b48; --accent:#ff8622; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { display:flex; align-items:center; gap:14px; padding:14px 24px; border-bottom:1px solid var(--line); }
+    header img { width:40px; height:40px; border-radius:6px; }
+    header .brand { font-weight:700; font-size:18px; }
+    header .brand span { color:var(--muted); font-weight:500; }
+    header a { margin-left:auto; color:var(--accent); text-decoration:none; font-size:14px; }
+    main { max-width:1080px; margin:0 auto; padding:36px 24px 48px; }
+    h1 { font-size:30px; margin:0 0 8px; }
+    p.lead { color:var(--muted); margin:0 0 28px; line-height:1.55; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:10px; }
+    .card h2 { margin:0; font-size:21px; }
+    .card p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
+    .card a.btn { margin-top:auto; align-self:flex-start; background:var(--accent); color:#10151d; font-weight:700; text-decoration:none; padding:11px 18px; border-radius:8px; }
+    .notes { margin-top:30px; color:var(--muted); font-size:13px; line-height:1.6; border-top:1px solid var(--line); padding-top:18px; }
+    .notes strong { color:var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.webp" alt="">
+    <div class="brand">DMR <span>Interactive</span></div>
+    <a href="https://furkandemircode.github.io/dmr-interactive/">Website</a>
+  </header>
+  <main>
+    <h1>Interactive audio previews</h1>
+    <p class="lead">Browser builds of the demo scenes that ship with our two Unity audio packages. Each page runs the package's own demo scene with a selection of its sounds; sound starts after you click.</p>
+    <div class="grid">
+      <div class="card">
+        <h2>Dynamic Engine Audio</h2>
+        <p>Pick one of four engines (piston fighter, radial fighter, tank, marine diesel; the package has seven), start it, and drive RPM, throttle and load. Switch between exterior and interior perspective and try the parked, pass-by and orbit camera modes.</p>
+        <a class="btn" href="dynamic-engine-audio/">Open demo</a>
+      </div>
+      <div class="card">
+        <h2>Military Combat SFX</h2>
+        <p>Weapon sound banks by category (machine guns, autocannon, cannons, vehicle explosion) with exterior, interior and world perspectives, single / burst / automatic fire, and the aircraft damage sounds. The preview uses about a third of each bank's variations.</p>
+        <a class="btn" href="military-combat-sfx/">Open demo</a>
+      </div>
+    </div>
+    <div class="notes">
+      <p><strong>About these previews.</strong> Download size is about 14 to 19 MB per demo. The web builds contain a selection of each package's sounds, compressed to AAC; the packages contain every sound as an uncompressed WAV file. Browsers do not support every Unity audio feature (for example AudioMixer effects), so a few options can sound different here than in the Unity Editor.</p>
+      <p><strong>AI disclosure.</strong> Some content in these packages and their marketing material was made with the help of AI tools. The package descriptions on the Unity Asset Store list where and how AI was used.</p>
+      <p>&copy; DMR Interactive. Preview only: the demo code, sounds and visuals may not be extracted or reused.</p>
+    </div>
+  </main>
+</body>
+</html>
