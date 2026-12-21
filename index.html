@@ -8,6 +8,7 @@
 <link rel="icon" type="image/webp" href="assets/logo.webp">
 <link rel="stylesheet" href="style.css">
 <title>DMR Interactive — Independent Game Development &amp; Unity Assets</title>
+<script defer src="dmr-analytics.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -39,7 +40,7 @@
         <h3>Military Aircraft Pack</h3>
         <p>Four fictional aircraft, including the modular K-27, with parked and flight configurations, interchangeable parts, and customizable faction markings.</p>
         <ul class="features"><li>4 aircraft families</li><li>243 K-27 configurations</li><li>LOD meshes &amp; landing gear</li></ul>
-        <div class="actions" style="margin-top:0"><a class="button secondary" href="https://sketchfab.com/3d-models/military-aircraft-pack-fleet-preview-795536b4c8d0422c973bca5c16709e65" target="_blank" rel="noopener noreferrer">View 3D aircraft</a><a class="button secondary" href="https://sketchfab.com/3d-models/military-aircraft-light-fighter-damage-87584a466b654b9e9f4a1717fa70c5e1" target="_blank" rel="noopener noreferrer">Damage preview</a></div>
+        <div class="actions" style="margin-top:0"><a class="button secondary" data-analytics-event="aircraft_fleet_preview_click" href="https://sketchfab.com/3d-models/military-aircraft-pack-fleet-preview-795536b4c8d0422c973bca5c16709e65" target="_blank" rel="noopener noreferrer">View 3D aircraft</a><a class="button secondary" data-analytics-event="aircraft_damage_preview_click" href="https://sketchfab.com/3d-models/military-aircraft-light-fighter-damage-87584a466b654b9e9f4a1717fa70c5e1" target="_blank" rel="noopener noreferrer">Damage preview</a></div>
         <div class="compat">URP · Built-in via converter</div>
       </article>
       <article class="asset">
@@ -47,7 +48,7 @@
         <h3>Military Vehicles &amp; Structures Pack</h3>
         <p>Tanks, armored vehicles, military structures and a landing ship. Includes multiple faction finishes and breakup or wreck variants for selected assets.</p>
         <ul class="features"><li>69 prefabs</li><li>LODs &amp; moving parts</li><li>Intact and damage variants</li></ul>
-        <div class="actions" style="margin-top:0"><a class="button secondary" href="https://sketchfab.com/3d-models/military-vehicles-structures-vehicles-e2a19ed413084420985188ad1bee6e7b" target="_blank" rel="noopener noreferrer">View 3D vehicles</a><a class="button secondary" href="https://sketchfab.com/3d-models/military-vehicles-structures-tank-damage-e18c03f0a1c24b728acb13e83da176d9" target="_blank" rel="noopener noreferrer">Damage preview</a></div>
+        <div class="actions" style="margin-top:0"><a class="button secondary" data-analytics-event="vehicles_preview_click" href="https://sketchfab.com/3d-models/military-vehicles-structures-vehicles-e2a19ed413084420985188ad1bee6e7b" target="_blank" rel="noopener noreferrer">View 3D vehicles</a><a class="button secondary" data-analytics-event="vehicles_damage_preview_click" href="https://sketchfab.com/3d-models/military-vehicles-structures-tank-damage-e18c03f0a1c24b728acb13e83da176d9" target="_blank" rel="noopener noreferrer">Damage preview</a></div>
         <div class="compat">URP · Built-in via converter</div>
       </article>
       <article class="asset">
@@ -55,7 +56,7 @@
         <h3>Dynamic Engine Audio</h3>
         <p>A layered engine sound system driven by runtime RPM, throttle, load, distance and perspective. Designed for aircraft, ground vehicles and marine engines.</p>
         <ul class="features"><li>55 WAV files</li><li>7 engine profiles</li><li>Runtime controls &amp; demo</li></ul>
-        <div class="actions" style="margin-top:0"><a class="button primary" href="previews/dynamic-engine-audio/">Try audio demo</a></div>
+        <div class="actions" style="margin-top:0"><a class="button primary" data-analytics-event="engine_demo_open" href="previews/dynamic-engine-audio/">Try audio demo</a></div>
         <div class="compat">Built-in · URP · HDRP</div>
       </article>
       <article class="asset">
@@ -63,7 +64,7 @@
         <h3>Military Combat SFX</h3>
         <p>Combat sound banks with weapon perspectives, vehicle explosions and aircraft damage audio. Includes runtime playback components and demonstration scenes.</p>
         <ul class="features"><li>118 WAV files</li><li>17 sound banks</li><li>Playback &amp; damage components</li></ul>
-        <div class="actions" style="margin-top:0"><a class="button primary" href="previews/military-combat-sfx/">Try audio demo</a></div>
+        <div class="actions" style="margin-top:0"><a class="button primary" data-analytics-event="combat_demo_open" href="previews/military-combat-sfx/">Try audio demo</a></div>
         <div class="compat">Built-in · URP · HDRP</div>
       </article>
     </div>
@@ -89,6 +90,6 @@
     <a class="button primary" href="contact.html">Contact &amp; support</a>
   </section>
 </main>
-<footer><div class="wrap footer"><span>© 2026 DMR Interactive</span><a href="contact.html">Contact &amp; support</a><span>Independent developer. Not affiliated with Unity Technologies.</span></div></footer>
+<footer><div class="wrap footer"><span>© 2026 DMR Interactive</span><a href="contact.html">Contact &amp; support</a><span>Independent developer. Not affiliated with Unity Technologies.</span><span><button type="button" class="dmr-analytics-settings" data-analytics-settings>Analytics settings</button> · <a href="analytics-privacy.html">Analytics &amp; privacy</a></span></div></footer>
 </body>
 </html>
