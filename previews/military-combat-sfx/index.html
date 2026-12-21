@@ -29,6 +29,7 @@
     .notes { color:var(--muted); font-size:13px; line-height:1.55; margin-top:14px; }
     .notes strong { color:var(--text); }
   </style>
+<script defer src="../../dmr-analytics.js"></script>
 </head>
 <body>
   <header>
@@ -41,7 +42,7 @@
     <div id="frame">
       <canvas id="unity-canvas" tabindex="-1"></canvas>
       <div id="start">
-        <button id="start-btn" type="button">Load interactive demo</button>
+        <button id="start-btn" type="button" data-analytics-event="combat_demo_start">Load interactive demo</button>
         <p>This page runs the package's own demo scene (Unity WebGL build). Sound starts after you click. Use headphones or speakers at a moderate volume.</p>
       </div>
       <div id="loading"><div id="bar"><div></div></div><p id="status">Loading...</p></div>
@@ -50,6 +51,7 @@
       <p><strong>About this preview.</strong> This web build contains a selection of the package's sounds (48 of the 116 clips of the 17 banks in the demo; 50 of the package's 118 sound files), compressed to AAC to keep the download small. The Asset Store package contains every sound as an uncompressed WAV file. Browsers do not support every Unity audio feature (for example Unity's built-in Doppler and AudioMixer effects), so a few demo options can behave differently here than in the Unity Editor or a desktop build. This is a preview of the demo scene, not a game.</p>
       <p>Web preview 1.0, built with Unity 6 &middot; &copy; DMR Interactive. The demo code, sounds and visuals may not be extracted or reused.</p>
     </div>
+    <p class="dmr-analytics-settings-wrap"><button type="button" class="dmr-analytics-settings" data-analytics-settings>Analytics settings</button> · <a href="../../analytics-privacy.html">Analytics &amp; privacy</a></p>
   </main>
   <script>
     var canvas = document.querySelector("#unity-canvas");
