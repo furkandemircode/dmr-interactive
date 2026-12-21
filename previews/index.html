@@ -26,6 +26,7 @@
     .notes { margin-top:30px; color:var(--muted); font-size:13px; line-height:1.6; border-top:1px solid var(--line); padding-top:18px; }
     .notes strong { color:var(--text); }
   </style>
+<script defer src="../dmr-analytics.js"></script>
 </head>
 <body>
   <header>
@@ -40,12 +41,12 @@
       <div class="card">
         <h2>Dynamic Engine Audio</h2>
         <p>Pick one of four engines (piston fighter, radial fighter, tank, marine diesel; the package has seven), start it, and drive RPM, throttle and load. Switch between exterior and interior perspective and try the parked, pass-by and orbit camera modes.</p>
-        <a class="btn" href="dynamic-engine-audio/">Open demo</a>
+        <a class="btn" data-analytics-event="engine_demo_open" href="dynamic-engine-audio/">Open demo</a>
       </div>
       <div class="card">
         <h2>Military Combat SFX</h2>
         <p>Weapon sound banks by category (machine guns, autocannon, cannons, vehicle explosion) with exterior, interior and world perspectives, single / burst / automatic fire, and the aircraft damage sounds. The preview uses about a third of each bank's variations.</p>
-        <a class="btn" href="military-combat-sfx/">Open demo</a>
+        <a class="btn" data-analytics-event="combat_demo_open" href="military-combat-sfx/">Open demo</a>
       </div>
     </div>
     <div class="notes">
@@ -53,6 +54,7 @@
       <p><strong>AI disclosure.</strong> Some content in these packages and their marketing material was made with the help of AI tools. The package descriptions on the Unity Asset Store list where and how AI was used.</p>
       <p>&copy; DMR Interactive. Preview only: the demo code, sounds and visuals may not be extracted or reused.</p>
     </div>
+    <p class="dmr-analytics-settings-wrap"><button type="button" class="dmr-analytics-settings" data-analytics-settings>Analytics settings</button> · <a href="../analytics-privacy.html">Analytics &amp; privacy</a></p>
   </main>
 </body>
 </html>
